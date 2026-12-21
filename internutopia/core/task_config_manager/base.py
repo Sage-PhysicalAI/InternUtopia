@@ -88,7 +88,7 @@ class BaseTaskConfigManager:
             TaskCfg: The TaskCfg of next episode.
         """
         if self.current_task_config_idx < self.len_tasks:
-            next_episode = self.task_configs[self.current_task_config_idx]
+            next_episode = self.task_configs[self.current_task_config_idx].model_copy(deep=True)
             self.current_task_config_idx += 1
             return next_episode
         return None
